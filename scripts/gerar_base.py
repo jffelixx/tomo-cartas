@@ -96,10 +96,17 @@ def cartas_do_scryfall():
         r.raise_for_status()
         r.raw.decode_content = True
         fonte = r.raw
-        if uri.split("?")[0].lower().endswith(".gz"):
+        nome = uri.split("?")[0].lower()
+        if nome.endswith(".gz"):
             import gzip
             fonte = gzip.GzipFile(fileobj=r.raw)
-        for c in ijson.items(fonte, "item"):
+            nome = nome[:-3]
+        if nome.endswith(".jsonl"):
+            # JSON Lines: uma carta por linha
+            cartas = (json.loads(linha) for linha in io.TextIOWrapper(fonte, encoding="utf-8") if linha.strip())
+        else:
+            cartas = ijson.items(fonte, "item")
+        for c in cartas:
             if c.get("digital") or c.get("layout") in LAYOUTS_FORA or "paper" not in (c.get("games") or []):
                 continue
             url = url_imagem(c)
