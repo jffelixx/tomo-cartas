@@ -29,6 +29,10 @@ from vetor_imagem import DIMS, VERSAO_VETOR, vetor  # noqa: E402
 PASTA = Path(__file__).resolve().parent.parent / "dados"
 CABECALHOS = {"User-Agent": "TomoColecao/1.0 (github.com/jffelixx/tomo-cartas)", "Accept": "application/json"}
 LAYOUTS_FORA = {"art_series", "token", "double_faced_token", "emblem"}
+# Tipos de coleção que não são cartas de jogo comuns (lembranças, minijogos etc.)
+TIPOS_FORA = {"memorabilia", "minigame", "token", "vanguard", "alchemy", "treasure_chest"}
+COLECOES_FORA = {"unk"}          # "Unknown Event": cartas de teste de eventos
+DESVIO_MINIMO = 0.06             # imagens quase uniformes (ex.: todas pretas) confundem o reconhecimento
 TRABALHADORES = 24
 AMOSTRA_PCA = 25000
 
@@ -83,7 +87,9 @@ def cartas_do_scryfall():
         else:
             cartas = ijson.items(fonte, "item")
         for c in cartas:
-            if c.get("digital") or c.get("layout") in LAYOUTS_FORA or "paper" not in (c.get("games") or []):
+            if (c.get("digital") or c.get("layout") in LAYOUTS_FORA or "paper" not in (c.get("games") or [])
+                    or c.get("set_type") in TIPOS_FORA or c.get("set") in COLECOES_FORA
+                    or "playtest" in (c.get("promo_types") or [])):
                 continue
             url = url_imagem(c)
             if url:
@@ -95,7 +101,12 @@ def calcular(sessao: requests.Session, cid: str, url: str):
         try:
             r = sessao.get(url, timeout=30)
             if r.status_code == 200:
-                return cid, vetor(Image.open(io.BytesIO(r.content)))
+                im = Image.open(io.BytesIO(r.content)).convert("RGB")
+                cinza = np.asarray(im.convert("L"), dtype=np.float32) / 255
+                h, w = cinza.shape
+                if cinza[int(h * .11):int(h * .56), int(w * .08):int(w * .92)].std() < DESVIO_MINIMO:
+                    return cid, "uniforme"
+                return cid, vetor(im)
         except Exception:
             pass
         time.sleep(1 + tentativa * 2)
@@ -109,11 +120,13 @@ def main():
     print(f"Cartas no Scryfall: {len(cartas)}")
     sessao = requests.Session()
     sessao.headers.update({"User-Agent": CABECALHOS["User-Agent"]})
-    ids, vetores, falhas = [], [], 0
+    ids, vetores, falhas, uniformes = [], [], 0, 0
     with ThreadPoolExecutor(TRABALHADORES) as ex:
         for n, (cid, v) in enumerate(ex.map(lambda x: calcular(sessao, x[0], x[1]), cartas), 1):
             if v is None:
                 falhas += 1
+            elif isinstance(v, str):
+                uniformes += 1
             else:
                 ids.append(cid)
                 vetores.append(v)
@@ -157,7 +170,7 @@ def main():
         "registro_bytes": 16 + DIMS,
         "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }, indent=2))
-    print(f"Pronto: {len(ids)} cartas ({falhas} imagens falharam).")
+    print(f"Pronto: {len(ids)} cartas ({falhas} imagens falharam, {uniformes} imagens quase uniformes descartadas).")
 
 
 if __name__ == "__main__":
