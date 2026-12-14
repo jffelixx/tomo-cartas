@@ -1,6 +1,8 @@
 {
-  "formato": 1,
+  "formato": 2,
   "cartas": 104352,
-  "gerado_em": "2026-12-14T14:40:24+00:00",
-  "registro_bytes": 32
+  "dims": 96,
+  "tamanho_vetor": 1092,
+  "registro_bytes": 112,
+  "gerado_em": "2026-12-14T15:18:55+00:00"
 }
