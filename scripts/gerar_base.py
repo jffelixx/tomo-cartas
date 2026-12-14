@@ -87,7 +87,7 @@ def cartas_do_scryfall():
                 continue
             url = url_imagem(c)
             if url:
-                yield c["id"], url
+                yield c["id"], url, c.get("name", ""), c.get("set", ""), c.get("collector_number", "")
 
 
 def calcular(sessao: requests.Session, cid: str, url: str):
@@ -105,12 +105,13 @@ def calcular(sessao: requests.Session, cid: str, url: str):
 def main():
     PASTA.mkdir(exist_ok=True)
     cartas = list(cartas_do_scryfall())
+    info = {cid: (nome, colecao, numero) for cid, _, nome, colecao, numero in cartas}
     print(f"Cartas no Scryfall: {len(cartas)}")
     sessao = requests.Session()
     sessao.headers.update({"User-Agent": CABECALHOS["User-Agent"]})
     ids, vetores, falhas = [], [], 0
     with ThreadPoolExecutor(TRABALHADORES) as ex:
-        for n, (cid, v) in enumerate(ex.map(lambda x: calcular(sessao, *x), cartas), 1):
+        for n, (cid, v) in enumerate(ex.map(lambda x: calcular(sessao, x[0], x[1]), cartas), 1):
             if v is None:
                 falhas += 1
             else:
@@ -138,6 +139,14 @@ def main():
         f.write(media.astype(">f4").tobytes())
         f.write(P.astype(">f4").tobytes())
         f.write(np.array([escala], dtype=">f4").tobytes())
+    # Índice com nome, coleção e número de cada registro (mesma ordem de base2.bin),
+    # para o app decidir sem consultar a internet
+    nomes, colecoes, linhas = {}, {}, []
+    for i in ordem:
+        nome, colecao, numero = info[ids[i]]
+        linhas.append([nomes.setdefault(nome, len(nomes)), colecoes.setdefault(colecao, len(colecoes)), numero])
+    (PASTA / "indice2.json").write_text(json.dumps({"nomes": list(nomes), "colecoes": list(colecoes), "cartas": linhas},
+                                                   ensure_ascii=False, separators=(",", ":")))
     for velho in ("base.bin",):
         (PASTA / velho).unlink(missing_ok=True)
     (PASTA / "meta.json").write_text(json.dumps({
