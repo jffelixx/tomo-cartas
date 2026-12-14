@@ -1,54 +1,36 @@
-"""Gera a base de impressões digitais de todas as cartas do Scryfall.
+"""Gera as bases de reconhecimento de imagem do Tomo a partir do Scryfall.
 
 Saída em dados/:
-  base.bin  — um registro de 32 bytes por impressão:
-              16 bytes do id do Scryfall (UUID) + 8 bytes hash da carta + 8 bytes hash da arte
-  meta.json — data, quantidade de cartas, versão do formato
+  base2.bin — um registro de 112 bytes por impressão:
+              16 bytes do id do Scryfall (UUID) + 96 bytes do vetor de aparência (int8, após PCA)
+  pca2.bin  — float32 big-endian: média (1092) + matriz de projeção (96 × 1092) + escala (1)
+  meta.json — data, quantidade de cartas, formato
 
-É incremental: cartas que já estão na base não são baixadas de novo.
+O vetor de aparência está em scripts/vetor_imagem.py (o app faz a mesma conta).
+Recalcula tudo a cada execução (leva poucos minutos no GitHub Actions).
 """
 import io
 import json
-import struct
 import sys
 import time
 import uuid
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
 import ijson
+import numpy as np
 import requests
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
-from impressao_digital import VERSAO_FORMATO, digitais  # noqa: E402
+from vetor_imagem import DIMS, VERSAO_VETOR, vetor  # noqa: E402
 
 PASTA = Path(__file__).resolve().parent.parent / "dados"
-BASE = PASTA / "base.bin"
-META = PASTA / "meta.json"
-REG = struct.Struct(">16sQQ")  # id, hash carta, hash arte
-
 CABECALHOS = {"User-Agent": "TomoColecao/1.0 (github.com/jffelixx/tomo-cartas)", "Accept": "application/json"}
 LAYOUTS_FORA = {"art_series", "token", "double_faced_token", "emblem"}
-TRABALHADORES = 16
-
-
-def ler_base_atual() -> dict[str, tuple[int, int]]:
-    if not BASE.exists() or not META.exists():
-        return {}
-    try:
-        if json.loads(META.read_text()).get("formato") != VERSAO_FORMATO:
-            print("Formato mudou: recalculando tudo.")
-            return {}
-    except Exception:
-        return {}
-    dados = BASE.read_bytes()
-    atual = {}
-    for i in range(0, len(dados) - REG.size + 1, REG.size):
-        b, h1, h2 = REG.unpack_from(dados, i)
-        atual[str(uuid.UUID(bytes=b))] = (h1, h2)
-    return atual
+TRABALHADORES = 24
+AMOSTRA_PCA = 25000
 
 
 def url_imagem(c: dict) -> str | None:
@@ -63,21 +45,18 @@ def url_imagem(c: dict) -> str | None:
 
 
 def _achar_link(obj) -> str | None:
-    """Procura, em qualquer campo, um link para o arquivo .json (ou .json.gz)."""
+    """Procura, em qualquer campo, um link para o arquivo de cartas (.json, .jsonl, .gz)."""
     if isinstance(obj, str):
         base = obj.split("?")[0].lower()
-        return obj if obj.startswith("http") and (base.endswith(".json") or base.endswith(".json.gz") or base.endswith(".gz")) else None
+        return obj if obj.startswith("http") and base.endswith((".json", ".jsonl", ".gz")) else None
     if isinstance(obj, dict):
         for k in ("download_uri", "download_url", "uri"):
-            if k in obj:
-                achado = _achar_link(obj[k])
-                if achado:
-                    return achado
+            if k in obj and (achado := _achar_link(obj[k])):
+                return achado
         obj = list(obj.values())
     if isinstance(obj, list):
         for v in obj:
-            achado = _achar_link(v)
-            if achado:
+            if achado := _achar_link(v):
                 return achado
     return None
 
@@ -95,14 +74,11 @@ def cartas_do_scryfall():
     with requests.get(uri, headers=CABECALHOS, stream=True, timeout=600) as r:
         r.raise_for_status()
         r.raw.decode_content = True
-        fonte = r.raw
-        nome = uri.split("?")[0].lower()
+        fonte, nome = r.raw, uri.split("?")[0].lower()
         if nome.endswith(".gz"):
             import gzip
-            fonte = gzip.GzipFile(fileobj=r.raw)
-            nome = nome[:-3]
+            fonte, nome = gzip.GzipFile(fileobj=r.raw), nome[:-3]
         if nome.endswith(".jsonl"):
-            # JSON Lines: uma carta por linha
             cartas = (json.loads(linha) for linha in io.TextIOWrapper(fonte, encoding="utf-8") if linha.strip())
         else:
             cartas = ijson.items(fonte, "item")
@@ -119,7 +95,7 @@ def calcular(sessao: requests.Session, cid: str, url: str):
         try:
             r = sessao.get(url, timeout=30)
             if r.status_code == 200:
-                return cid, digitais(Image.open(io.BytesIO(r.content)))
+                return cid, vetor(Image.open(io.BytesIO(r.content)))
         except Exception:
             pass
         time.sleep(1 + tentativa * 2)
@@ -128,39 +104,51 @@ def calcular(sessao: requests.Session, cid: str, url: str):
 
 def main():
     PASTA.mkdir(exist_ok=True)
-    atual = ler_base_atual()
-    print(f"Base atual: {len(atual)} cartas")
     cartas = list(cartas_do_scryfall())
-    ids_validos = {cid for cid, _ in cartas}
-    novas = [(cid, url) for cid, url in cartas if cid not in atual]
-    print(f"Cartas no Scryfall: {len(cartas)} · novas para calcular: {len(novas)}")
-
-    base = {cid: h for cid, h in atual.items() if cid in ids_validos}
+    print(f"Cartas no Scryfall: {len(cartas)}")
     sessao = requests.Session()
     sessao.headers.update({"User-Agent": CABECALHOS["User-Agent"]})
-    falhas = 0
+    ids, vetores, falhas = [], [], 0
     with ThreadPoolExecutor(TRABALHADORES) as ex:
-        futuros = [ex.submit(calcular, sessao, cid, url) for cid, url in novas]
-        for n, f in enumerate(as_completed(futuros), 1):
-            cid, h = f.result()
-            if h:
-                base[cid] = h
-            else:
+        for n, (cid, v) in enumerate(ex.map(lambda x: calcular(sessao, *x), cartas), 1):
+            if v is None:
                 falhas += 1
-            if n % 2000 == 0:
-                print(f"  {n}/{len(novas)} calculadas ({falhas} falhas)")
+            else:
+                ids.append(cid)
+                vetores.append(v)
+            if n % 5000 == 0:
+                print(f"  {n}/{len(cartas)} calculadas ({falhas} falhas)", flush=True)
 
-    with BASE.open("wb") as f:
-        for cid in sorted(base):
-            h1, h2 = base[cid]
-            f.write(REG.pack(uuid.UUID(cid).bytes, h1, h2))
-    META.write_text(json.dumps({
-        "formato": VERSAO_FORMATO,
-        "cartas": len(base),
+    X = np.stack(vetores).astype(np.float32)
+    media = X.mean(0)
+    amostra = np.random.RandomState(0).choice(len(X), min(AMOSTRA_PCA, len(X)), replace=False)
+    _, _, vt = np.linalg.svd(X[amostra] - media, full_matrices=False)
+    P = vt[:DIMS].astype(np.float32)
+    Z = (X - media) @ P.T
+    Z /= np.linalg.norm(Z, axis=1, keepdims=True)
+    escala = np.float32(127 / np.abs(Z).max())
+    Zq = np.round(Z * escala).clip(-127, 127).astype(np.int8)
+
+    ordem = np.argsort(ids)
+    with (PASTA / "base2.bin").open("wb") as f:
+        for i in ordem:
+            f.write(uuid.UUID(ids[i]).bytes)
+            f.write(Zq[i].tobytes())
+    with (PASTA / "pca2.bin").open("wb") as f:
+        f.write(media.astype(">f4").tobytes())
+        f.write(P.astype(">f4").tobytes())
+        f.write(np.array([escala], dtype=">f4").tobytes())
+    for velho in ("base.bin",):
+        (PASTA / velho).unlink(missing_ok=True)
+    (PASTA / "meta.json").write_text(json.dumps({
+        "formato": VERSAO_VETOR,
+        "cartas": len(ids),
+        "dims": DIMS,
+        "tamanho_vetor": int(X.shape[1]),
+        "registro_bytes": 16 + DIMS,
         "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "registro_bytes": REG.size,
     }, indent=2))
-    print(f"Pronto: {len(base)} cartas na base ({falhas} imagens falharam e serão tentadas na próxima execução).")
+    print(f"Pronto: {len(ids)} cartas ({falhas} imagens falharam).")
 
 
 if __name__ == "__main__":
