@@ -62,14 +62,44 @@ def url_imagem(c: dict) -> str | None:
     return None
 
 
+def _achar_link(obj) -> str | None:
+    """Procura, em qualquer campo, um link para o arquivo .json (ou .json.gz)."""
+    if isinstance(obj, str):
+        base = obj.split("?")[0].lower()
+        return obj if obj.startswith("http") and (base.endswith(".json") or base.endswith(".json.gz") or base.endswith(".gz")) else None
+    if isinstance(obj, dict):
+        for k in ("download_uri", "download_url", "uri"):
+            if k in obj:
+                achado = _achar_link(obj[k])
+                if achado:
+                    return achado
+        obj = list(obj.values())
+    if isinstance(obj, list):
+        for v in obj:
+            achado = _achar_link(v)
+            if achado:
+                return achado
+    return None
+
+
 def cartas_do_scryfall():
     lista = requests.get("https://api.scryfall.com/bulk-data", headers=CABECALHOS, timeout=60).json()
-    uri = next(b["download_uri"] for b in lista["data"] if b["type"] == "default_cards")
+    itens = lista.get("data", lista if isinstance(lista, list) else [])
+    alvo = next((b for b in itens if b.get("type") == "default_cards"), None)
+    uri = _achar_link(alvo) if alvo else None
+    if not uri:
+        print("Não encontrei o link do arquivo default_cards. Resposta recebida:")
+        print(json.dumps(alvo or lista, indent=2)[:3000])
+        raise SystemExit(1)
     print("Baixando lista de cartas:", uri)
     with requests.get(uri, headers=CABECALHOS, stream=True, timeout=600) as r:
         r.raise_for_status()
         r.raw.decode_content = True
-        for c in ijson.items(r.raw, "item"):
+        fonte = r.raw
+        if uri.split("?")[0].lower().endswith(".gz"):
+            import gzip
+            fonte = gzip.GzipFile(fileobj=r.raw)
+        for c in ijson.items(fonte, "item"):
             if c.get("digital") or c.get("layout") in LAYOUTS_FORA or "paper" not in (c.get("games") or []):
                 continue
             url = url_imagem(c)
