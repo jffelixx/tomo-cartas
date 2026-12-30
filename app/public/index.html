@@ -23,7 +23,7 @@
 @font-face{font-family:TomoNum;src:url(fontes/inter-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0030-0039,U+0024,U+0025,U+002B-002E,U+00D7,U+0023,U+002F,U+003A}
 @font-face{font-family:TomoNum;src:url(fontes/inter-latin-600-normal.woff2) format("woff2");font-weight:500 600;unicode-range:U+0030-0039,U+0024,U+0025,U+002B-002E,U+00D7,U+0023,U+002F,U+003A}
 @font-face{font-family:TomoNum;src:url(fontes/inter-latin-700-normal.woff2) format("woff2");font-weight:700 900;unicode-range:U+0030-0039,U+0024,U+0025,U+002B-002E,U+00D7,U+0023,U+002F,U+003A}
-:root{color-scheme:light dark;--bg:light-dark(#F6F2EA,#15111F);--card:light-dark(#FFFDF8,#1E1830);--ink:light-dark(#1E1830,#EDE6F5);--mute:light-dark(#625975,#B6ACC6);--line:light-dark(#E4DCCB,#2E2645);--acc:#C9A54A;--acc-ink:#15111F;--acc-txt:light-dark(#76571A,#E3C677);--banner:#241C3B;--versao:#6366f1;--acc2:light-dark(#F3EAD3,#2A2140);--ok:light-dark(#0a7d4f,#4ADE80);--f-tit:Cinzel,Georgia,serif;--f-txt:TomoNum,Marcellus,Georgia,serif;--f-num:Inter,system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#F6F2EA,#15111F);--card:light-dark(#FFFDF8,#1E1830);--ink:light-dark(#1E1830,#EDE6F5);--mute:light-dark(#625975,#B6ACC6);--line:light-dark(#E4DCCB,#2E2645);--acc:#C9A54A;--acc-ink:#15111F;--acc-txt:light-dark(#76571A,#E3C677);--banner:#241C3B;--versao:#16a34a;--acc2:light-dark(#F3EAD3,#2A2140);--ok:light-dark(#0a7d4f,#4ADE80);--f-tit:Cinzel,Georgia,serif;--f-txt:TomoNum,Marcellus,Georgia,serif;--f-num:Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-txt);overflow-x:clip;padding-bottom:110px}
 h1,h2,h3,.tit{font-family:var(--f-tit);font-weight:700;letter-spacing:.02em}
@@ -64,7 +64,7 @@ header h1{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.05;font-weight:8
 .sub{opacity:.85;font-size:14px}
 </style>
 <header><div class="wrap">
-  <div class="marca"><svg class="ico" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="none" stroke="#C9A54A" stroke-width="5" stroke-linejoin="round"/><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></svg>TOMO <span class="versao">v0.46</span></div>
+  <div class="marca"><svg class="ico" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="none" stroke="#C9A54A" stroke-width="5" stroke-linejoin="round"/><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></svg>TOMO <span class="versao">v0.47</span></div>
   <h1>Minha coleção</h1>
   <div class="total" id="total">R$ 0,00</div>
   <div class="sub" id="resumo">Nenhuma carta ainda</div>
@@ -309,7 +309,7 @@ h2{font-size:22px;margin:0 0 12px}
 #entrada input{width:100%}
 </style>
 <div id="entrada">
-  <div class="topo"><svg class="ico" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="none" stroke="#C9A54A" stroke-width="5" stroke-linejoin="round"/><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></svg><b>TOMO</b><span>Sua coleção de Magic, organizada.</span><small style="display:block;margin-top:12px"><span class="versao">v0.46</span></small></div>
+  <div class="topo"><svg class="ico" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="none" stroke="#C9A54A" stroke-width="5" stroke-linejoin="round"/><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></svg><b>TOMO</b><span>Sua coleção de Magic, organizada.</span><small style="display:block;margin-top:12px"><span class="versao">v0.47</span></small></div>
   <div class="corpo"><div class="box" id="entradaBox"><div class="livro" role="img" aria-label="Carregando"><div class="luz"></div><div class="palco"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="rgba(201,165,74,.08)" stroke="#C9A54A" stroke-width="3.4" stroke-linejoin="round"/><g class="est"><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></g></svg><div class="pg" style="animation-delay:0s"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="rgba(227,198,119,.55)" stroke="#F3DC95" stroke-width="2.8" stroke-linejoin="round"/></svg></div><div class="pg" style="animation-delay:.8s"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="rgba(227,198,119,.55)" stroke="#F3DC95" stroke-width="2.8" stroke-linejoin="round"/></svg></div><div class="pg" style="animation-delay:1.6s"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="rgba(227,198,119,.55)" stroke="#F3DC95" stroke-width="2.8" stroke-linejoin="round"/></svg></div></div></div><p class="note" style="text-align:center;margin:10px 0 0">Abrindo sua coleção…</p></div>
   <p class="note" style="text-align:center;margin-top:16px"><a style="color:var(--mute)" href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></p></div>
 </div>
@@ -1081,8 +1081,13 @@ async function combosDoDeck(d, nomesCmd, nomes) {
   const c = bkCombos[d.id];
   if (c && c.h === h && Date.now() - c.t < SEMANA) return c.lista;
   const URL_CSB = 'https://backend.commanderspellbook.com/find-my-combos?limit=200';
-  let r, erro1 = '';
+  let r, erro1 = '', erro0 = '';
+  // 1º: pelo servidor do próprio Tomo no Cloudflare, que consulta o Commander Spellbook (o navegador não bloqueia)
   try {
+    const r0 = await fetch('/api/combos', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({commanders: nomesCmd.map(card => ({card, quantity: 1})), main: nomes.map(card => ({card, quantity: 1}))})});
+    if (r0.ok && (r0.headers.get('Content-Type') || '').includes('json')) r = r0; else erro0 = 'HTTP ' + r0.status;
+  } catch (e) { erro0 = e.message || String(e); }
+  if (!r) try {
     r = await fetch(URL_CSB, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
       body: JSON.stringify({commanders: nomesCmd.map(card => ({card, quantity: 1})), main: nomes.map(card => ({card, quantity: 1}))})});
   } catch (e) { erro1 = e.message || String(e); }
@@ -1091,7 +1096,7 @@ async function combosDoDeck(d, nomesCmd, nomes) {
     const txt = (nomesCmd.length ? '// Commander\n' + nomesCmd.map(n => '1 ' + n).join('\n') + '\n// Main\n' : '') + nomes.map(n => '1 ' + n).join('\n');
     let r2 = null, erro2 = '';
     try { r2 = await fetch(URL_CSB, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: txt}); } catch (e) { erro2 = e.message || String(e); }
-    if (!r2 || !r2.ok) throw new Error(`JSON: ${r ? 'HTTP ' + r.status : erro1} · texto: ${r2 ? 'HTTP ' + r2.status : erro2}`);
+    if (!r2 || !r2.ok) throw new Error(`Tomo: ${erro0} · JSON: ${r ? 'HTTP ' + r.status : erro1} · texto: ${r2 ? 'HTTP ' + r2.status : erro2}`);
     r = r2;
   }
   const j = await r.json();
@@ -1841,7 +1846,7 @@ $('#foto').addEventListener('change', async e => {
     await leitor.setParameters({tessedit_pageseg_mode: '3'});
     aoProgresso = m => { if (m.status === 'recognizing text') status('Lendo a carta… ' + Math.round(m.progress * 100) + '%'); };
     ultimasCands = [];
-    log(`Versão v0.46 · foto ${bmp.width}×${bmp.height} → ${cv.width}×${cv.height}`);
+    log(`Versão v0.47 · foto ${bmp.width}×${bmp.height} → ${cv.width}×${cv.height}`);
     let r = await leitor.ler(cv);
     if ((r.data.text || '').replace(/\s/g, '').length < 20) {
       log('Leitura quase vazia; recriando o leitor e tentando de novo.');

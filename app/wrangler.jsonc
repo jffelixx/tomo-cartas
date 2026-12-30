@@ -1,6 +1,8 @@
 {
   // Publicação automática do app Tomo pelo Cloudflare (Workers Builds)
   "name": "tomo",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  // Os arquivos do site são entregues direto; só o que não é arquivo (ex.: /api/combos) passa pelo worker.js
+  "assets": { "directory": "./public", "binding": "ASSETS" }
 }
