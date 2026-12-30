@@ -1,0 +1,6 @@
+{
+  // Publicação automática do app Tomo pelo Cloudflare (Workers Builds)
+  "name": "tomo",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
