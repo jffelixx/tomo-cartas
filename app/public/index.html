@@ -23,7 +23,7 @@
 @font-face{font-family:TomoNum;src:url(fontes/inter-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0030-0039,U+0024,U+0025,U+002B-002E,U+00D7,U+0023,U+002F,U+003A}
 @font-face{font-family:TomoNum;src:url(fontes/inter-latin-600-normal.woff2) format("woff2");font-weight:500 600;unicode-range:U+0030-0039,U+0024,U+0025,U+002B-002E,U+00D7,U+0023,U+002F,U+003A}
 @font-face{font-family:TomoNum;src:url(fontes/inter-latin-700-normal.woff2) format("woff2");font-weight:700 900;unicode-range:U+0030-0039,U+0024,U+0025,U+002B-002E,U+00D7,U+0023,U+002F,U+003A}
-:root{color-scheme:light dark;--bg:light-dark(#F6F2EA,#15111F);--card:light-dark(#FFFDF8,#1E1830);--ink:light-dark(#1E1830,#EDE6F5);--mute:light-dark(#625975,#B6ACC6);--line:light-dark(#E4DCCB,#2E2645);--acc:#C9A54A;--acc-ink:#15111F;--acc-txt:light-dark(#76571A,#E3C677);--banner:#241C3B;--versao:#db2777;--acc2:light-dark(#F3EAD3,#2A2140);--ok:light-dark(#0a7d4f,#4ADE80);--f-tit:Cinzel,Georgia,serif;--f-txt:TomoNum,Marcellus,Georgia,serif;--f-num:Inter,system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#F6F2EA,#15111F);--card:light-dark(#FFFDF8,#1E1830);--ink:light-dark(#1E1830,#EDE6F5);--mute:light-dark(#625975,#B6ACC6);--line:light-dark(#E4DCCB,#2E2645);--acc:#C9A54A;--acc-ink:#15111F;--acc-txt:light-dark(#76571A,#E3C677);--banner:#241C3B;--versao:#ca8a04;--acc2:light-dark(#F3EAD3,#2A2140);--ok:light-dark(#0a7d4f,#4ADE80);--f-tit:Cinzel,Georgia,serif;--f-txt:TomoNum,Marcellus,Georgia,serif;--f-num:Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-txt);overflow-x:clip;padding-bottom:110px}
 h1,h2,h3,.tit{font-family:var(--f-tit);font-weight:700;letter-spacing:.02em}
@@ -64,7 +64,7 @@ header h1{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.05;font-weight:8
 .sub{opacity:.85;font-size:14px}
 </style>
 <header><div class="wrap">
-  <div class="marca"><svg class="ico" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="none" stroke="#C9A54A" stroke-width="5" stroke-linejoin="round"/><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></svg>TOMO <span class="versao">v0.48</span></div>
+  <div class="marca"><svg class="ico" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="none" stroke="#C9A54A" stroke-width="5" stroke-linejoin="round"/><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></svg>TOMO <span class="versao">v0.49</span></div>
   <h1>Minha coleção</h1>
   <div class="total" id="total">R$ 0,00</div>
   <div class="sub" id="resumo">Nenhuma carta ainda</div>
@@ -309,7 +309,7 @@ h2{font-size:22px;margin:0 0 12px}
 #entrada input{width:100%}
 </style>
 <div id="entrada">
-  <div class="topo"><svg class="ico" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="none" stroke="#C9A54A" stroke-width="5" stroke-linejoin="round"/><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></svg><b>TOMO</b><span>Sua coleção de Magic, organizada.</span><small style="display:block;margin-top:12px"><span class="versao">v0.48</span></small></div>
+  <div class="topo"><svg class="ico" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="none" stroke="#C9A54A" stroke-width="5" stroke-linejoin="round"/><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></svg><b>TOMO</b><span>Sua coleção de Magic, organizada.</span><small style="display:block;margin-top:12px"><span class="versao">v0.49</span></small></div>
   <div class="corpo"><div class="box" id="entradaBox"><div class="livro" role="img" aria-label="Carregando"><div class="luz"></div><div class="palco"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c-8-6-18-8-28-7v34c10-1 20 1 28 7zm0 0V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="rgba(201,165,74,.08)" stroke="#C9A54A" stroke-width="3.4" stroke-linejoin="round"/><g class="est"><path d="M48 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#E3C677"/></g></svg><div class="pg" style="animation-delay:0s"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="rgba(227,198,119,.55)" stroke="#F3DC95" stroke-width="2.8" stroke-linejoin="round"/></svg></div><div class="pg" style="animation-delay:.8s"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="rgba(227,198,119,.55)" stroke="#F3DC95" stroke-width="2.8" stroke-linejoin="round"/></svg></div><div class="pg" style="animation-delay:1.6s"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 70V36c8-6 18-8 28-7v34c-10-1-20 1-28 7z" fill="rgba(227,198,119,.55)" stroke="#F3DC95" stroke-width="2.8" stroke-linejoin="round"/></svg></div></div></div><p class="note" style="text-align:center;margin:10px 0 0">Abrindo sua coleção…</p></div>
   <p class="note" style="text-align:center;margin-top:16px"><a style="color:var(--mute)" href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></p></div>
 </div>
@@ -1505,7 +1505,7 @@ const IDIOMAS = {EN: 'Inglês', PT: 'Português', ES: 'Espanhol', JA: 'Japonês'
 function lerRodape(texto) {
   const linhas = texto.split('\n');
   for (let k = 0; k < linhas.length; k++) {
-    const mSet = linhas[k].match(/\b([A-Z0-9]{3,5})\s*([•·+*.,:\-«»~★☆xX%#¥@]?)\s*(EN|PT|ES|FR|DE|IT|JA|JP|KO|RU|ZHS|ZHT)\b/);
+    const mSet = linhas[k].match(/\b([A-Z0-9]{3,5})\s*([•·+*.,:\-«»~★☆xX%#¥@&$§S]?)\s*(EN|PT|ES|FR|DE|IT|JA|JP|KO|RU|ZHS|ZHT)\b/);
     if (!mSet) continue;
     const perto = [linhas[k - 2] || '', linhas[k - 1] || '', linhas[k], linhas[k + 1] || ''].join(' ').replace(/\b(19|20)\d\d\b/g, ' ');
     const m = perto.match(/\b([0-9OoDIlSB]{1,4})\s*\/\s*\d{2,4}\b/) || perto.match(/\b[CURMLSTP][a-z]?\s*([0-9OoDQIli|SsBZG]{3,4})\b/) || perto.match(/\b([0-9OoIlSB]*\d[0-9OoIlSB]*\d[0-9OoIlSB]*)\b/);
@@ -1515,7 +1515,7 @@ function lerRodape(texto) {
       const sets = [...new Set([set, set.replace(/1/g, 'I').replace(/0/g, 'O'), set.replace(/I/g, '1').replace(/O/g, '0')])].map(x => x.toLowerCase());
       // Nas cartas recentes, ★ entre a coleção e o idioma = foil; • = normal
       const sep = mSet[2];
-      const foil = /[★☆xX*%#¥@]/.test(sep) ? true : /[•·+.,\-]/.test(sep) ? false : null;
+      const foil = /[★☆xX*%#¥@&$§S]/.test(sep) ? true : /[•·+.,\-]/.test(sep) ? false : null;
       return {sets, num, idioma: IDIOMAS[mSet[3]], foil};
     }
   }
@@ -1531,17 +1531,84 @@ function lerRodape(texto) {
     const foil = /[★☆xX*%#¥@]/.test(sep) ? true : /[•·+.]/.test(sep) ? false : null;
     return {sets: [], num, idioma: IDIOMAS[mLang[3]], foil};
   }
-  // Cartas antigas: "151/165" junto do copyright
-  const mVelho = texto.match(/\b([0-9OoIlSB]{1,3})\s*[\/7]\s*(\d{2,3})\b/g);
+  // Cartas antigas: "151/165" junto do copyright (a barra às vezes sai como ".", "7" ou some: "17.30", "1730")
+  const linhasRod = texto.split('\n').filter(l => /coast|wizards|of the co|™|©|illus/i.test(l) || texto.length < 160).join('\n').replace(/[+\-]\s*\d+\s*\/\s*[+\-]?\s*\d+/g, ' ');
+  const mBarra = linhasRod.match(/\b([0-9OoIlSB]{1,3})\s*[\/.]\s*(\d{2,3})\b/g);
+  if (mBarra) for (const mv of mBarra) {
+    const [a, b] = mv.split(/\s*[\/.]\s*/);
+    const num = normNum(a), total = parseInt(b);
+    if (/^\d{1,3}$/.test(num) && +num <= total + 30 && total >= 20 && total <= 400) return {sets: [], num, total, idioma: null, foil: null};
+  }
+  const mJunto = linhasRod.match(/(?:coast|wizards|of the co\w*|™|©)[^\n]*?\b(\d{3,6})\s*$/im);
+  if (mJunto) {
+    const d = mJunto[1];
+    for (let k = 1; k < d.length; k++) {
+      const num = d.slice(0, k), total = +d.slice(k);
+      if (+num >= 1 && +num <= total + 30 && total >= 20 && total <= 400 && !/^0/.test(d.slice(k))) return {sets: [], num: String(+num), total, idioma: null, foil: null};
+    }
+  }
+  const mVelho = linhasRod.match(/\b([0-9OoIlSB]{1,3})\s*7\s*(\d{2,3})\b/g);
   if (mVelho) for (const mv of mVelho) {
-    const [a, b] = mv.split(/\s*[\/7]\s*/);
+    const [a, b] = mv.split(/\s*7\s*/);
     const num = normNum(a), total = parseInt(b);
     if (/^\d{1,3}$/.test(num) && +num <= total + 30 && total >= 20) return {sets: [], num, total, idioma: null, foil: null};
   }
   return null;
 }
 
-let diagLinhas = [], ultimasCands = [], ultimoRod = null, origemFoto = false;
+let diagLinhas = [], ultimasCands = [], ultimoRod = null, origemFoto = false, fotoReta = null;
+
+/* ---------- Rodapé lido de perto: recorta o canto de baixo da carta endireitada, amplia e lê ---------- */
+// Nas cartas recentes o rodapé tem 2 linhas: "R 0317" e "TLA ★ EN ✎ ARTISTA"; nas antigas, "17/30" junto do copyright
+// Acha a região do rodapé pelas linhas que o leitor já encontrou: abaixo do texto de regras, perto do "Illus."/copyright
+let textosRodapePerto = [];
+const LINHA_RODAPE = /illus|wizards|™|©|\b(EN|PT|ES|FR|DE|IT|JA|KO|RU)\b|\b[CURMSTPL]\s*\d{3,4}\b|\d{1,3}\s*\/\s*\d{2,3}/i;
+async function lerRodapeFoco(r, cv, leitor) {
+  const ls = (r?.data?.lines || []).filter(l => l.bbox && (l.text || '').trim().length >= 2);
+  if (ls.length < 3) return null;
+  const x0 = Math.min(...ls.map(l => l.bbox.x0)), x1 = Math.max(...ls.map(l => l.bbox.x1));
+  const alturas = ls.map(l => l.bbox.y1 - l.bbox.y0).sort((a, b) => a - b), lh = alturas[Math.floor(alturas.length / 2)] || 20;
+  const yMax = Math.max(...ls.map(l => l.bbox.y1)), yMin = Math.min(...ls.map(l => l.bbox.y0));
+  // linhas com cara de rodapé, na metade de baixo do texto
+  const rod = ls.filter(l => l.bbox.y0 > yMin + (yMax - yMin) * 0.5 && LINHA_RODAPE.test(l.text));
+  const ref = rod.length ? rod : [ls.reduce((a, b) => (b.bbox.y1 > a.bbox.y1 ? b : a))];
+  const yA = Math.min(...ref.map(l => l.bbox.y0)), yB = Math.max(...ref.map(l => l.bbox.y1));
+  const regioes = rod.length
+    ? [[yA - 2.2 * lh, yB + 1.6 * lh], [yA - 1.2 * lh, yB + 2.6 * lh]]
+    : [[yB, yB + 3.5 * lh], [yB - 1 * lh, yB + 4.5 * lh]];
+  const achados = [];
+  try {
+    await leitor.setParameters({tessedit_pageseg_mode: '6'});
+    for (const [ya, yb] of regioes) {
+      const sx = Math.max(0, x0 - 0.04 * (x1 - x0)), sy = Math.max(0, ya), sw = Math.min(cv.width - sx, (x1 - x0) * 1.08), sh = Math.min(cv.height - sy, yb - ya);
+      if (sw < 40 || sh < 12) continue;
+      const k = Math.max(2, Math.min(4, 26 / lh)), c = document.createElement('canvas');
+      c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+      const cx = c.getContext('2d', {willReadFrequently: true});
+      cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.filter = 'grayscale(1) contrast(1.5)';
+      cx.drawImage(cv, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      // texto claro sobre fundo escuro: inverte para o leitor
+      const d = cx.getImageData(0, 0, c.width, c.height), px = d.data; let soma = 0;
+      for (let i = 0; i < px.length; i += 4) soma += px[i];
+      if (soma / (px.length / 4) < 110) { for (let i = 0; i < px.length; i += 4) px[i] = px[i + 1] = px[i + 2] = 255 - px[i]; cx.putImageData(d, 0, 0); }
+      const t = (await leitor.ler(c)).data.text.trim();
+      textosRodapePerto.push(t);
+      log(`Rodapé de perto: "${t.replace(/\n/g, ' | ')}"`);
+      const rr = lerRodape(t);
+      // só vale se tiver cara de rodapé: código da coleção, ou número no formato "R 0317", ou "17/30" junto do copyright
+      const confiavel = rr && (rr.sets.length || /\b[CURMSTPL]\s*[0-9O]{3,4}\b/.test(t) || (rr.total && /wizards|™|©|illus/i.test(t)));
+      if (confiavel) { achados.push(rr); if (rr.sets.length && rr.num) break; }
+    }
+  } catch (e) { log('Rodapé de perto: erro ' + e.message); }
+  finally { try { await leitor.setParameters({tessedit_pageseg_mode: '3'}); } catch (e) {} }
+  return achados.find(x => x.sets.length && x.num) || achados.find(x => x.num) || null;
+}
+// Junta o que cada leitura do rodapé achou (a leitura de perto tem prioridade no código e no número)
+function juntarRodapes(a, b) {
+  if (!a) return b; if (!b) return a;
+  return {sets: b.sets.length ? b.sets : a.sets, num: (b.sets.length || !a.num) ? b.num : a.num, total: b.total || a.total,
+    idioma: b.idioma || a.idioma, foil: b.foil ?? a.foil};
+}
 $('#copiarDiag').onclick = async () => {
   const t = $('#diagTxt').textContent;
   let ok = false;
@@ -1564,14 +1631,23 @@ async function porRodape(rod, lidas) {
   const cands = (r?.data || []).map(c => ({c, p: pontuar(c, lidas) + (c.collector_number === rod.num ? 0.05 : 0)})).sort((x, y) => y.p - x.p);
   log('Candidatas: ' + (cands.map(x => `${x.c.name} #${x.c.collector_number} (${Math.round(x.p * 100)}%)`).join(', ') || 'nenhuma'));
   ultimasCands = cands.map(x => x.c);
-  return cands.length && cands[0].p >= 0.3 ? cands[0].c : null;
+  if (cands.length && cands[0].p >= 0.5) return cands[0].c;
+  // carta em outro idioma: o texto não bate com o inglês do Scryfall; código + nº exatos bastam
+  if (cands.length === 1 && rod.idioma && rod.idioma !== 'Inglês' && numIgual(cands[0].c.collector_number, rod.num)) { log(`Carta em ${rod.idioma}: aceitando pelo código e nº exatos.`); return cands[0].c; }
+  // pouca semelhança de texto: o número pode ter saído errado; guarda como reserva e continua procurando pelo nome
+  reservaRodape = cands.length && cands[0].p >= 0.3 ? cands[0].c : null;
+  if (reservaRodape) log(`Guardando ${reservaRodape.name} como reserva (texto pouco parecido); procurando pelo nome.`);
+  return null;
 }
+let reservaRodape = null;
 
 // 2ª tentativa: o nome, nas linhas mais altas da carta, também conferido pelo texto
+const PALAVRA_CHAVE = /^(flash|flying|deathtouch|trample|vigilance|haste|reach|lifelink|menace|defender|first strike|double strike|hexproof|indestructible|convoke|ward|prowess|equip|cycling|kicker|flashback|changeling|devoid|delve|toxic|landfall|scry|voar|toque mortífero|atropelar|vigilância|ímpeto|alcance|vínculo com a vida|ameaçar|defensor|iniciativa)\b/i;
 async function porNome(linhasOCR, lidas, rod) {
   const cands = linhasOCR
     .map(l => ({y: l.bbox?.y0 ?? 0, t: (l.text || '').replace(/[^A-Za-zÀ-ÿ',\- ]/g, ' ').replace(/\s+/g, ' ').trim()}))
     .filter(l => (l.t.match(/[A-Za-z]/g) || []).length >= 5 && !JURIDICO.test(l.t) && !/^(legendary |basic |snow |lend[aá]ri[oa] )?(instant|sorcery|creature|artifact|enchantment|land|planeswalker|battle|kindred|feiti[cç]o|m[aá]gica instant[aâ]nea|criatura|artefato|encantamento|terreno)\b/i.test(l.t))
+    .filter(l => !(PALAVRA_CHAVE.test(l.t) && l.t.split(' ').length <= 3))
     .sort((a, b) => a.y - b.y).slice(0, 5);
   for (const l of cands) {
     const c = await sf('/cards/named?fuzzy=' + encodeURIComponent(l.t));
@@ -1585,12 +1661,19 @@ async function porNome(linhasOCR, lidas, rod) {
 // Cadeia completa de identificação a partir de uma leitura da carta inteira
 async function identificarCompleto(r, bmp, cvT, ang) {
   const lidas = new Set(palavras(semJuridico(r.data.text)));
-  const rod = lerRodape(r.data.text);
+  let rod = lerRodape(r.data.text);
+  if (!rod?.sets.length || !rod?.num || rod.foil == null) {
+    const perto = await lerRodapeFoco(r, cvT, await obterLeitor());
+    // o "17/30" da leitura geral costuma sair torto ("1730"); a de perto é mais confiável
+    rod = perto ? juntarRodapes(rod && (rod.sets.length || !rod.total) ? rod : null, perto) : rod;
+  }
   log(rod ? `Rodapé entendido: coleção ${rod.sets.join('/').toUpperCase() || '(não lida)'}, nº ${rod.num}${rod.total ? '/' + rod.total : ''}, ${rod.foil === true ? 'foil (★)' : rod.foil === false ? 'normal (•)' : 'foil não identificado'}` : 'Rodapé: não encontrei código da coleção.');
+  reservaRodape = null; textosRodapePerto = [];
   let carta = rod?.sets.length ? await porRodape(rod, lidas) : null;
   const pt = ehPortugues(r.data.text, rod);
   if (pt) log('Carta parece estar em português.');
   if (!carta) carta = await porNumero(rod, lidas, r.data.text, pt);
+  if (!carta && !pt) carta = await porAutoReferencia(r.data.text + '\n' + textosRodapePerto.join('\n'), rod);
   if (!carta) {
     status('Lendo o nome da carta…');
     const titulos = await lerTitulos(r, bmp, cvT, ang, await obterLeitor());
@@ -1599,6 +1682,7 @@ async function identificarCompleto(r, bmp, cvT, ang) {
   if (!carta && pt) carta = await porNomePT(r.data.lines || [], rod);
   if (!carta && !pt) carta = await porNome(r.data.lines || [], lidas, rod);
   if (!carta && !pt) carta = await porTexto(semJuridico(r.data.text), lidas, rod);
+  if (!carta && reservaRodape) { log('Usando a reserva do rodapé.'); carta = reservaRodape; }
   return {carta, rod, pt};
 }
 
@@ -1662,6 +1746,7 @@ async function porTitulos(textos, rod, pt) {
       if (pt) { const c = await buscarNomePT(q, rod); if (c) return c; }
       let c = null;
       try { c = await sf('/cards/named?fuzzy=' + encodeURIComponent(q)); } catch (e) {}
+      if (!c && !pt) c = await nomeAproximado(q);
       log(`Título em inglês: "${q}" → ${c ? c.name + ' (' + Math.round(parecido(q, c.name) * 100) + '%)' : 'nada'}`);
       if (c && parecido(q, c.name) >= (pt ? 0.8 : 0.6)) return escolherImpressao(c, rod);
     }
@@ -1670,7 +1755,7 @@ async function porTitulos(textos, rod, pt) {
 }
 
 // Carta em português? (palavras típicas do texto de regras)
-const PALAVRAS_PT = /\b(voc[eê]|criaturas?|feiti[cç]o|campo de batalha|encantamento|terreno|controla|oponente|m[aá]gica|turno|grim[oó]rio|cemit[eé]rio|fichas?)\b/gi;
+const PALAVRAS_PT = /\b(voc[eê]|criaturas?|feiti[cç]o|campo de batalha|encantamento|terreno|controla|oponente|m[aá]gica|turno|grim[oó]rio|cemit[eé]rio|fichas?|conjurad[ao]s?|conjura|poder e a resist|ambos iguais|dobro|instant[aâ]nea|resist[eê]ncia|sacrifique|compre)\b/gi;
 const ehPortugues = (t, rod) => rod?.idioma === 'Português' || ((t || '').match(PALAVRAS_PT) || []).length >= 2;
 
 // Versão em inglês da mesma edição (é a que tem preço no Scryfall)
@@ -1780,21 +1865,104 @@ async function porNumero(rod, lidas, texto, pt) {
 }
 
 // Escolhe a impressão da coleção lida no rodapé, com o número mais próximo
-async function escolherImpressao(c, rod) {
-  if (!rod) return c;
-  if (!rod.sets.length) {
-    let r = null;
-    try { r = await sf('/cards/search?unique=prints&q=' + encodeURIComponent(`!"${c.name}" cn:${rod.num}`)); } catch (e) {}
-    const ps = r?.data || [];
-    log(`${c.name} nº ${rod.num}: ${ps.length} impressões (${ps.map(p => p.set.toUpperCase()).join(', ')})`);
-    if (ps.length === 1) return ps[0];
-    if (ps.length > 1) { ultimasCands = ps; return null; }
-    return c;
+// Assinatura da imagem pelo desenho (bordas), não pelas cores: o brilho do foil muda as cores mas não a moldura
+const ASS_W = 48, ASS_H = 67;
+function assinatura(fonte, sx = 0, sy = 0, sw = fonte.width, sh = fonte.height) {
+  const c = document.createElement('canvas'); c.width = ASS_W; c.height = ASS_H;
+  const cx = c.getContext('2d', {willReadFrequently: true}); cx.imageSmoothingQuality = 'high';
+  cx.drawImage(fonte, sx, sy, sw, sh, 0, 0, ASS_W, ASS_H);
+  const d = cx.getImageData(0, 0, ASS_W, ASS_H).data, g = new Float32Array(ASS_W * ASS_H), e = new Float32Array(ASS_W * ASS_H);
+  for (let i = 0; i < g.length; i++) g[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+  for (let y = 1; y < ASS_H - 1; y++) for (let x = 1; x < ASS_W - 1; x++) {
+    const i = y * ASS_W + x, gx = g[i + 1] - g[i - 1], gy = g[i + ASS_W] - g[i - ASS_W];
+    e[i] = Math.sqrt(gx * gx + gy * gy);
   }
-  let r = null;
-  try { r = await sf('/cards/search?unique=prints&q=' + encodeURIComponent(`!"${c.name}" set:${rod.sets[0]}`)); } catch (e) {}
-  const ps = r?.data || [];
-  return ps.length ? ps.sort((x, y) => Math.abs(parseInt(x.collector_number) - rod.num) - Math.abs(parseInt(y.collector_number) - rod.num))[0] : c;
+  let m = 0; for (const v of e) m += v; m /= e.length;
+  let q = 0; for (let i = 0; i < e.length; i++) { e[i] -= m; q += e[i] * e[i]; }
+  q = Math.sqrt(q / e.length) || 1; for (let i = 0; i < e.length; i++) e[i] /= q;
+  return e;
+}
+const semelhanca = (a, b) => { let t = 0; for (let i = 0; i < a.length; i++) t += a[i] * b[i]; return t / a.length; };
+async function assinaturaDe(c) {
+  const u = imgDe(c, 'small'); if (!u) return null;
+  try { const r = await fetch(u); if (!r.ok) return null; const bm = await createImageBitmap(await r.blob()); return assinatura(bm); } catch (e) { return null; }
+}
+const numIgual = (a, b) => String(a || '').replace(/^0+/, '').toLowerCase() === String(b || '').replace(/^0+/, '').toLowerCase();
+
+// Com o nome já certo, escolhe a edição: rodapé (código/número/★) primeiro; empate, compara a moldura da foto
+async function escolherImpressao(c, rod) {
+  let ps = [];
+  try {
+    let r = await sf('/cards/search?unique=prints&order=released&q=' + encodeURIComponent(`!"${c.name}" game:paper`));
+    ps = r?.data || [];
+    if (r?.has_more && r.next_page) { try { const r2 = await fetch(r.next_page).then(x => x.json()); ps = ps.concat(r2.data || []); } catch (e) {} }
+  } catch (e) {}
+  if (!ps.length) return c;
+  let cands = ps, como = [];
+  if (rod?.num) {
+    let mesmoNum = ps.filter(p => numIgual(p.collector_number, rod.num) || numIgual(p.collector_number.replace(/[^0-9]/g, ''), rod.num));
+    // o leitor às vezes perde um dígito ("0317" → "037"): aceita números que contêm os dígitos lidos, na ordem
+    if (!mesmoNum.length) {
+      const lido = String(rod.num).replace(/^0+/, ''), contem = n => { let i = 0; for (const ch of n) if (ch === lido[i]) i++; return i === lido.length; };
+      mesmoNum = ps.filter(p => { const n = p.collector_number.replace(/[^0-9]/g, '').replace(/^0+/, ''); return n.length === lido.length + 1 && contem(n); });
+      if (mesmoNum.length) como.push(`nº parecido com ${rod.num}`);
+    }
+    const comSet = rod.sets?.length ? mesmoNum.filter(p => rod.sets.includes(p.set)) : [];
+    if (comSet.length) { cands = comSet; como.push('código e nº do rodapé'); }
+    else if (mesmoNum.length) { cands = mesmoNum; como.push('nº do rodapé'); }
+    else if (rod.sets?.length) { const doSet = ps.filter(p => rod.sets.includes(p.set)); if (doSet.length) { cands = doSet; como.push('código do rodapé'); } }
+  } else if (rod?.sets?.length) { const doSet = ps.filter(p => rod.sets.includes(p.set)); if (doSet.length) { cands = doSet; como.push('código do rodapé'); } }
+  if (rod?.foil != null && cands.length > 1) {
+    const f = cands.filter(p => (p.finishes || []).some(x => rod.foil ? x !== 'nonfoil' : x === 'nonfoil'));
+    if (f.length) { cands = f; como.push(rod.foil ? 'só as que têm foil' : 'só as que têm versão normal'); }
+  }
+  log(`${c.name}: ${ps.length} edições; pelo ${como.join(' + ') || 'rodapé, nada'} → ${cands.length}`);
+  if (cands.length === 1) return cands[0];
+  if (!fotoReta?.src) { ultimasCands = cands; return cands[0]; }
+  // Compara a moldura (sem as cores) da foto com a imagem de cada edição candidata
+  const alvo = assinatura(fotoReta.src), lista = cands.slice(0, 40);
+  const notas = await Promise.all(lista.map(async p => { const a = await assinaturaDe(p); return {p, n: a ? semelhanca(alvo, a) : -1}; }));
+  notas.sort((x, y) => y.n - x.n);
+  log('Comparando a moldura: ' + notas.slice(0, 4).map(x => `${x.p.set.toUpperCase()} #${x.p.collector_number} (${x.n.toFixed(3)})`).join(', '));
+  ultimasCands = notas.map(x => x.p);
+  if (notas[0].n <= 0) return cands[0];
+  // empate (mesma arte e moldura): fica com a edição comum, não a promocional
+  const empatadas = notas.filter(x => notas[0].n - x.n < 0.012).map(x => x.p);
+  if (empatadas.length > 1) {
+    const comum = empatadas.find(p => !p.promo && p.set_type !== 'promo' && !/p$/.test(p.collector_number));
+    if (comum) { log(`Empate na moldura entre ${empatadas.length} edições; fico com a comum (${comum.set.toUpperCase()} #${comum.collector_number}).`); return comum; }
+  }
+  return notas[0].p;
+}
+
+// Nome pelo texto de regras: muitas cartas citam o próprio nome ("When Acidic Slime enters", "Sacrifice Mishra's Bauble:")
+const NAO_NOME = /^(this|that|it|each|another|target|enchanted|equipped|your|a|an|the|you|another|any|all|if|creatures?|esta|essa|este|esse)\b/i;
+async function porAutoReferencia(texto, rod) {
+  const t = (texto || '').replace(/[’`]/g, "'").replace(/\n/g, ' \n');
+  const pads = [/\b(?:When|Whenever|As|If)\s+([A-Z][A-Za-z',\- ]{2,40}?)\s+(?:enters|dies|attacks|blocks|deals|becomes|leaves|is |has |gets |transforms|would)/g,
+    /\bSacrifice\s+([A-Z][A-Za-z',\- ]{2,40}?)\s*(?:[:|;]|$)/gm, /\b([A-Z][A-Za-z',\- ]{2,40}?)\s+(?:deals \d+ damage|can't be blocked|gets \+\d)/g];
+  const nomes = [];
+  for (const re of pads) for (const m of t.matchAll(re)) { const n = m[1].trim().replace(/,$/, ''); if (n.length >= 4 && !NAO_NOME.test(n) && !nomes.includes(n)) nomes.push(n); }
+  for (const n of nomes.slice(0, 4)) {
+    let c = null;
+    try { c = await sf('/cards/named?fuzzy=' + encodeURIComponent(n)); } catch (e) {}
+    const curto = c ? c.name.split(/,| \/\/ /)[0] : '';
+    const nota = c ? Math.max(parecido(n, c.name), parecido(n, curto)) : 0;
+    log(`Nome citado no texto: "${n}" → ${c ? c.name + ' (' + Math.round(nota * 100) + '%)' : 'nada'}`);
+    if (c && nota >= 0.85) return escolherImpressao(c, rod);
+  }
+  return null;
+}
+// Nome aproximado: quando a busca do Scryfall não acha ("Acidic Bime"), tenta o autocompletar com cada palavra
+async function nomeAproximado(q) {
+  let melhor = null;
+  for (const w of q.split(' ').filter(w => w.length >= 4).slice(0, 3)) {
+    let r = null; try { r = await sf('/cards/autocomplete?q=' + encodeURIComponent(w)); } catch (e) {}
+    for (const n of r?.data || []) { const p = parecido(q, n); if (!melhor || p > melhor.p) melhor = {n, p}; }
+    if (melhor?.p >= 0.85) break;
+  }
+  if (!melhor || melhor.p < 0.72) return null;
+  try { return await sf('/cards/named?exact=' + encodeURIComponent(melhor.n)); } catch (e) { return null; }
 }
 
 // 3ª tentativa: procurar pelo texto de regras (trechos de 4 palavras bem lidas)
@@ -1814,7 +1982,8 @@ async function porTexto(texto, lidas, rod) {
     try { r = await sf('/cards/search?q=' + encodeURIComponent(`o:"${t}"`)); } catch (e) {}
     const cands = (r?.data || []).map(c => ({c, p: pontuar(c, lidas)})).sort((x, y) => y.p - x.p);
     log(`Texto tentado: "${t}" → ${cands.slice(0, 3).map(x => `${x.c.name} (${Math.round(x.p * 100)}%)`).join(', ') || 'nada'}`);
-    if (cands.length && cands[0].p >= 0.4) return escolherImpressao(cands[0].c, rod);
+    if (cands.length && cands[0].p >= 0.4 && (cands.length < 2 || cands[0].p - cands[1].p >= 0.08)) return escolherImpressao(cands[0].c, rod);
+    if (cands.length >= 2 && cands[0].p >= 0.4) log('Duas cartas com texto quase igual; não dá para decidir só pelo texto.');
   }
   return null;
 }
@@ -1846,7 +2015,7 @@ $('#foto').addEventListener('change', async e => {
     await leitor.setParameters({tessedit_pageseg_mode: '3'});
     aoProgresso = m => { if (m.status === 'recognizing text') status('Lendo a carta… ' + Math.round(m.progress * 100) + '%'); };
     ultimasCands = [];
-    log(`Versão v0.48 · foto ${bmp.width}×${bmp.height} → ${cv.width}×${cv.height}`);
+    log(`Versão v0.49 · foto ${bmp.width}×${bmp.height} → ${cv.width}×${cv.height}`);
     let r = await leitor.ler(cv);
     if ((r.data.text || '').replace(/\s/g, '').length < 20) {
       log('Leitura quase vazia; recriando o leitor e tentando de novo.');
@@ -1896,11 +2065,13 @@ async function fotoPorImagem(bmp) {
   const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
   cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
   cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
-  let melhor = null;
+  let melhor = null; fotoReta = null;
   for (const f of [0.95, 0.82, 0.68]) {
     let w = cv.width * f, h = w * 88 / 63; if (h > cv.height * f) { h = cv.height * f; w = h * 63 / 88; }
     const a = {sx: (cv.width - w) / 2, sy: (cv.height - h) / 2, sw: w, sh: h};
     const av = avaliarImagem(a, cv);
+    // guarda a carta recortada (de preferência a endireitada pelas bordas) para ler o rodapé e comparar edições
+    if (av?.reta && (!fotoReta || (av.reta.reto && !fotoReta.reto))) fotoReta = av.reta;
     if (av && (!melhor || av.margem > melhor.margem)) melhor = av;
     if (melhor && melhor.margem >= MARGEM_FORTE) break;
   }
@@ -2327,7 +2498,7 @@ function avaliarImagem(a, fonte) {
   const nomes = [...porNome.entries()];
   const margem = nomes.length > 1 ? (nomes[0][1] - nomes[1][1]) / Math.abs(nomes[0][1]) : 1;
   log(`Imagem${reta.reto ? ' (endireitada)' : ''} · ${nomes.slice(0, 3).map(([n, sc]) => `${n} (${sc})`).join(' | ')} · margem ${(margem * 100).toFixed(1)}% · ${Math.round(performance.now() - t0)} ms`);
-  return {top, nomes, nome: nomes[0][0], margem, a: g};
+  return {top, nomes, nome: nomes[0][0], margem, a: g, reta};
 }
 // Imagem em dúvida: o título lido escolhe entre os nomes candidatos
 async function desempatarPeloTitulo(a, av) {
@@ -2454,6 +2625,7 @@ async function identificarCompletoLv(a) {
   const w = await obterLeitor(); await w.setParameters({tessedit_pageseg_mode: '3'});
   const r = await w.ler(c);
   if (r.data.confidence < 45) return null;
+  fotoReta = {src: c, reto: true};   // ao vivo, a moldura já enquadra a carta inteira
   const res = await identificarCompleto(r, c, c, 0);
   if (res.carta && !res.rod?.sets.length) { const porImg = await melhorEdicaoPorImagem(res.carta.name, a, res.rod); if (porImg) res.carta = porImg; }
   return res.carta ? res : null;
