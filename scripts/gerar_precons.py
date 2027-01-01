@@ -11,7 +11,7 @@ Cada carta é [quantidade, coleção, número, foil (0/1), nome, scryfall_id ou 
 import io, json, os, re, shutil, sys, unicodedata, urllib.request, zipfile
 
 SAIDA = os.path.join(os.path.dirname(__file__), '..', 'dados', 'precons')
-UA = {'User-Agent': 'Tomo/1.0 (+https://tomo.jffelixx.workers.dev)'}
+UA = {'User-Agent': 'Tomo/1.0 (+https://tomo.jffelixx.workers.dev)', 'Accept': 'application/json;q=0.9,*/*;q=0.8'}
 # tipos que não são produtos físicos (ou não são decks)
 IGNORAR = {'MTGO Redemption', 'Arena Starter Deck', 'Shandalar Enemy Deck', 'MTGO Theme Deck', 'Arena Theme Deck', 'Arena Deck',
            'Planechase Deck', 'Archenemy Deck', 'Bundle Land Pack', 'Shandalar Player Deck', 'Pioneer Challenger Deck Tokens'}
