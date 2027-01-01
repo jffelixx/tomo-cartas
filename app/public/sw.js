@@ -2,7 +2,7 @@
 // Arquivos do próprio Tomo: busca sempre a versão nova na internet; sem conexão, usa a cópia guardada.
 // Bibliotecas e fontes (CDN): usa a cópia guardada e atualiza em segundo plano.
 // Nunca guarda: Supabase (contas e nuvem), Scryfall (preços), câmbio e a base de cartas (essa já fica no IndexedDB).
-const CACHE = 'tomo-v0.50';
+const CACHE = 'tomo-v0.51';
 const ESSENCIAIS = ['./', 'index.html', 'privacidade.html', 'manifest.json', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/apple-touch-icon.png', 'icones/icone.svg', 'fontes/cinzel-latin-700-normal.woff2', 'fontes/marcellus-latin-400-normal.woff2', 'fontes/inter-latin-400-normal.woff2', 'fontes/inter-latin-600-normal.woff2', 'fontes/inter-latin-700-normal.woff2'];
 const EXTERNOS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com', 'tessdata.projectnaptha.com'];
 
