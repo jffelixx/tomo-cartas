@@ -1,0 +1,40 @@
+name: Gerar base de decks pré-construídos
+
+on:
+  workflow_dispatch:        # botão "Run workflow" na aba Actions
+  schedule:
+    - cron: "23 10 * * 2"   # toda terça-feira, 07:23 em Brasília (o MTGJSON atualiza na segunda à tarde)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gerar-precons
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar base de precons
+        run: python scripts/gerar_precons.py
+
+      - name: Salvar no repositório
+        run: |
+          git config user.name "tomo-bot"
+          git config user.email "tomo-bot@users.noreply.github.com"
+          git add -A dados/precons/
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Atualiza decks pré-construídos ($(date -u +%Y-%m-%d))"
+            git pull --rebase origin main
+            git push
+          fi
